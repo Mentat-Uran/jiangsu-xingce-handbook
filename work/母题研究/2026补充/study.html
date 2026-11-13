@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>江苏省考 C 类行测母题手册</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <button id="menuButton" class="quiet menu-button" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span>江苏省考<span class="brand-sub"> · 行测母题手册</span></span></a>
+  <div class="top-actions">
+    <button id="searchOpen" class="search-open" type="button" aria-haspopup="dialog">搜索题号或方法 <kbd>Ctrl K</kbd></button>
+    <button id="themeToggle" class="quiet theme-button" type="button" aria-label="切换明暗主题">深色</button>
+  </div>
+</header>
+<div class="layout">
+  <button id="mobileCover" class="mobile-cover" aria-label="关闭目录" type="button" hidden></button>
+  <aside id="sidebar" class="sidebar" aria-label="目录">
+    <nav>
+      <a href="#home" class="nav-home">学习总览</a>
+      <div class="nav-label">手册目录</div>
+      <div id="chapterNav"></div>
+      <div class="nav-label">练习与复盘</div>
+      <a href="#practice">真题练习</a>
+      <a href="#flashcards">母题速记</a>
+      <a href="#statistics">样本与题源</a>
+      <a href="#archive">离线资料</a>
+      <a href="#settings">阅读与数据设置</a>
+    </nav>
+  </aside>
+  <main id="main">
+    <section id="view-home" class="view">
+      <div class="home-hero">
+        <div class="hero-copy">
+          <p class="edition">2027 备考 · 江苏省考 C 类</p>
+          <h1>行测<span>母题手册</span></h1>
+          <p class="hero-lead">先从题面找依据，写下第一步，再用真题验证选法。</p>
+          <div class="hero-actions">
+            <a class="primary" id="resumeBtn" href="#s3">开始学母题 <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#practice">直接做真题 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-notes">
+          <p>学习进度</p>
+          <dl><div><dt>母题已学</dt><dd id="learnProgress">0 / 38</dd></div><div><dt>已核对真题</dt><dd id="attemptProgress">0 / 104</dd></div></dl>
+          <a href="#review" id="heroReview">查看待复习 <span id="reviewProgress">0</span> →</a>
+        </div>
+      </div>
+
+      <section class="home-update" aria-labelledby="updateTitle">
+        <div><p class="edition">本次新增</p><h2 id="updateTitle">2026 回忆题与跨卷迁移</h2>
+        <p>四组 C 类资料材料，练累计差分、同比与环比。另有 A/B 换材料、2025 补写题和回忆版辨析。</p></div>
+        <a class="outline" href="#supplement">做新增练习 <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="home-modules" aria-labelledby="moduleTitle">
+        <div class="section-heading"><h2 id="moduleTitle">按模块学习</h2><a href="#flashcards">抽查考场首步 →</a></div>
+        <div id="moduleGrid" class="module-grid"></div>
+      </section>
+    </section>
+
+    <!-- CHAPTERS -->
+
+    <section id="view-practice" class="view" hidden>
+      <h1>真题练习</h1>
+      <div class="practice-tabs" role="group" aria-label="练习范围">
+        <button type="button" data-queue="all" aria-pressed="true">全部</button>
+        <button type="button" data-queue="supplement" aria-pressed="false">本次新增</button>
+        <button type="button" data-queue="review" aria-pressed="false">待复习</button>
+        <button type="button" data-queue="analysis" aria-pressed="false">辨析</button>
+      </div>
+      <div class="filter-bar">
+        <label>章节 <select id="practiceModule"><option value="all">全部章节</option></select></label>
+        <label>状态 <select id="practiceStatus"><option value="all">全部状态</option><option value="new">未核对</option><option value="wrong">曾答错</option><option value="mastered">已掌握</option></select></label>
+        <label>找题 <input id="practiceSearch" type="search" placeholder="题号或题面关键词"></label>
+        <button id="shufflePractice" class="outline" type="button">打乱</button>
+      </div>
+      <div class="practice-layout">
+        <aside class="practice-index"><div id="practiceCount" aria-live="polite"></div><div id="practiceList"></div></aside>
+        <div id="practiceFocus"></div>
+      </div>
+    </section>
+
+    <section id="view-flashcards" class="view" hidden>
+      <h1>母题速记</h1><p class="view-lead">看到母题，先复述考场首步。翻面后核对适用边界。</p>
+      <div class="filter-bar"><label>模块 <select id="flashModule"><option value="all">全部模块</option></select></label><button id="flashRandom" class="outline" type="button">随机抽卡</button></div>
+      <button id="flashCard" class="flash-card" type="button" aria-pressed="false">
+        <span id="flashCounter"></span><strong id="flashTopic"></strong><span id="flashPrompt">想好后翻面</span>
+      </button>
+      <div class="page-actions"><button id="flashPrev" class="outline" type="button">← 上一张</button><button id="flashNext" class="outline" type="button">下一张 →</button><a id="flashOpenLesson" href="#s3">打开母题 →</a></div>
+    </section>
+
+    <section id="view-statistics" class="view" hidden>
+      <h1>样本与题源</h1>
+      <div class="coverage"><div><strong>2,217</strong><span>最新版题库记录</span></div><div><strong>212</strong><span>新增回忆版记录</span></div><div><strong>1,981</strong><span>历史逐卷计数</span></div></div>
+      <p class="view-lead">2023-C 缺原卷。2026-B/C 为局部回忆版，A 类回忆与组卷各自登记。历史频率使用原研究口径。</p>
+      <div class="filter-bar">
+        <label>数据表 <select id="dataSource"></select></label>
+        <label>筛选 <input id="dataSearch" type="search" placeholder="输入题号、母题或卷类"></label>
+        <button class="outline" id="downloadTable" type="button">导出 TSV</button>
+      </div>
+      <p id="tableStatus" aria-live="polite"></p>
+      <div class="table-scroll" tabindex="0" aria-label="统计表，可横向滚动"><table id="dataTable"><thead></thead><tbody></tbody></table></div>
+      <div class="page-actions"><button class="outline" id="tablePrev" type="button">上一页</button><span id="tablePage"></span><button class="outline" id="tableNext" type="button">下一页</button></div>
+    </section>
+
+    <section id="view-archive" class="view" hidden>
+      <h1>离线资料</h1>
+      <p class="view-lead">下载当前手册 Markdown、随书图表或研究表格。</p>
+      <div id="archiveList" class="archive-list"></div>
+      <div id="archivePreview" class="archive-preview"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <h1>阅读与数据设置</h1>
+      <div class="setting-row"><div><h2>正文字号</h2><p>手册、题面与解析</p></div><div class="page-actions"><button id="fontDown" class="outline" type="button" aria-label="减小正文字号">A−</button><output id="fontSizeLabel">17px</output><button id="fontUp" class="outline" type="button" aria-label="增大正文字号">A+</button></div></div>
+      <div class="setting-row"><div><h2>专注阅读</h2><p>收起桌面侧栏，给正文留出更多空间</p></div><button id="focusToggle" class="outline" type="button" aria-pressed="false">开启专注阅读</button></div>
+      <div class="setting-row"><div><h2>本地学习记录</h2><p>更换 HTML 文件路径或设备时，可从旧版导出 JSON，再在此导入。</p></div>
+      <div class="page-actions"><button class="primary" id="exportState" type="button">导出 JSON</button><button class="outline" id="importState" type="button">导入 JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="setting-row"><div><h2>清除学习记录</h2><p>会删除当前浏览器保存的选择、掌握标记及笔记。</p></div><button class="quiet" id="resetState" type="button">清除记录</button></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="searchModal" aria-labelledby="searchTitle">
+  <form method="dialog" class="dialog-title"><h2 id="searchTitle">搜索手册</h2><button class="quiet" type="submit">关闭</button></form>
+  <label class="search-field">题号或关键词<input type="search" id="globalSearch" autocomplete="off" placeholder="例如 2026-C-124 或 累计同比"></label>
+  <div id="searchResults" class="search-results"></div>
+</dialog>
+<dialog id="imageModal" class="image-modal" aria-labelledby="imageTitle">
+  <form method="dialog" class="dialog-title"><h2 id="imageTitle">原题图表</h2><div class="page-actions"><button id="imageZoom" class="outline" type="button" aria-pressed="false">放大</button><button class="quiet" type="submit">关闭</button></div></form>
+  <div id="imageViewport" tabindex="0" aria-label="原题图片，可滚动"><img id="zoomedImage" alt=""></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript>开启 JavaScript 可使用目录、真题练习和本地进度。</noscript>
+<script>
+/* DATA */
+/* APP */
+</script>
+</body>
+</html>

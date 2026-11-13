@@ -1,0 +1,5 @@
+# Generated ZIP packages are replaceable from the tracked project files.
+/dist/
+
+# Local research scratch, source-download logs, browser state, and backups.
+/work/
